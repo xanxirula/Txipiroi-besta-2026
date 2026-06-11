@@ -1,0 +1,35 @@
+{
+  "summary": "Iteration 3 testing of Jaietako Txandak — CSV export (admin) + Share button (landing). Backend regression: 22/22 pytest cases still pass. Frontend: comprehensive Playwright verification of (a) Admin Slots tab per-row Download icon button (disabled when registered_count===0, enabled when >=1), (b) Admin Registrations 'Esportatu dena' button + izen-emateak-YYYY-MM-DD.csv download, (c) per-slot CSV download with safe filename pattern, (d) CSV starts with UTF-8 BOM and has correct Basque headers (Izena, Posta elektronikoa, Telefonoa, Jaia, Txandak, Eguna, Ordutegia, Eguna), (e) Share dropdown on desktop with WhatsApp + Copy link items, (f) clipboard.writeText called with deep-link URL + toast 'Esteka kopiatu da!', (g) WhatsApp opens wa.me with encoded shareMessage, (h) deep link ?festivity=<id> auto-expands and scrolls (scrollY=902), (i) Share button stopPropagation works — accordion state NOT toggled, (j) Mobile (390x844) hides desktop share and shows ShareButton inside AccordionContent. All flows pass with NO bugs.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "csv.js correctly emits UTF-8 BOM (\\uFEFF) prefix and escapes cells with commas/quotes/newlines via RFC4180 double-quote doubling — verified content begins with BOM and Excel-compatible.",
+    "ShareButton.jsx uses useNative branch when navigator.share is a function (mobile) — in headless Chromium it correctly falls back to DropdownMenu with both items. e.stopPropagation() prevents AccordionTrigger toggle (verified: accordion state unchanged after share click).",
+    "Landing.jsx places the desktop ShareButton OUTSIDE the AccordionTrigger button (absolute positioned, hidden sm:block) — this correctly avoids nested-button HTML invalid markup. Mobile share is rendered inside AccordionContent (sm:hidden flex row).",
+    "Deep link useMemo reads window.location.search at mount and initializes openIds. Subsequent useEffect scrolls into view with 200ms timeout after festivities load — verified scrollY=902 after navigation to /?festivity=<id>.",
+    "Admin.jsx exportSlot uses .replace(/[^a-z0-9-]+/gi, '_').slice(0,60) for safe filenames — verified 'Pintxo_pote-Taloak_taberna.csv' (spaces replaced with underscore, length-capped).",
+    "Admin.jsx exportAll uses ISO date slice(0,10) → 'izen-emateak-2026-06-10.csv' pattern verified.",
+    "Disable logic: slot-export-{id} disabled when s.registered_count===0; export-all-button disabled when registrations.length===0. Both verified on live data (13 disabled, 5 enabled out of 18 slots; export-all enabled with 5 registrations).",
+    "Header label duplication 'Eguna' appearing twice (for t.day and t.createdAt) matches the iteration 3 spec exactly — not a bug per the problem statement, but consider renaming t.createdAt to 'Sortze data' or 'Data' in future to avoid CSV column ambiguity. Cosmetic only."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (22/22 pytest)", "frontend": "100% (10/10 critical flows; T10 mobile share visually confirmed via screenshot — selector edge case, not a product bug)"},
+  "test_credentials": "None — admin page has no auth (by design).",
+  "seed_data_creation": "Used existing seed (10 festivities, 18 slots) and 5 pre-existing registrations from prior QA. No new seed data created. Cleaned up via existing backend_test.py teardowns.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 3 features all working: CSV export (admin slots + all registrations) emits BOM-prefixed UTF-8 with safe filenames; Share button on landing has both desktop (absolute icon) and mobile (inside content) variants with WhatsApp+Copy dropdown fallback. Deep link ?festivity=<id> auto-expands+scrolls. data-testids: slot-export-{id}, export-all-button, share-button-{fid}, share-whatsapp-{fid}, share-copy-{fid}, share-button-mobile-{fid}. Regression suite: pytest /app/backend/tests/backend_test.py -v (22 tests, 2.5s).",
+  "rca of the issue": "No bugs found. Minor stylistic note: header label 'Eguna' appears twice in CSV (used for both day field and createdAt timestamp). This exactly matches the iteration 3 spec headers list provided by main agent, so it is intentional. T10 mobile selector hit a stale element after viewport resize+goto; the screenshot taken at completion shows the mobile share button rendered correctly inside the expanded accordion top row alongside '3 txandak' label — visual verification confirms feature works."
+}

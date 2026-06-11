@@ -1,0 +1,150 @@
+{
+  "project_name": "Basque Festivities Registration App",
+  "theme_and_archetype": {
+    "theme": "light",
+    "archetype": "Archetype 1: Organic & Earthy",
+    "reasoning": "A community festival registration needs warmth, trust, and approachability. The earthy tones nod to the Basque cultural palette (reds, greens, bone whites) in a subtle, organic way rather than relying on standard corporate tech colors."
+  },
+  "colors": {
+    "background": {
+      "default": "#FDFBF7",
+      "surface": "#F5F2EA",
+      "surface_hover": "#EAE5D9"
+    },
+    "brand": {
+      "primary": "#C54A3B",
+      "primary_hover": "#A63D31",
+      "secondary": "#2D5A4C",
+      "secondary_hover": "#224439"
+    },
+    "text": {
+      "primary": "#1F2937",
+      "secondary": "#4B5563",
+      "inverse": "#FFFFFF",
+      "primary_on_brand": "#FFFFFF"
+    },
+    "status": {
+      "success": "#2D5A4C",
+      "danger": "#C54A3B",
+      "warning": "#D97706",
+      "disabled": "#9CA3AF",
+      "disabled_bg": "#E5E7EB"
+    },
+    "borders": {
+      "default": "rgba(31, 41, 55, 0.1)",
+      "focus": "rgba(197, 74, 59, 0.5)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit",
+      "body": "Manrope"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl font-bold tracking-tight text-[#1F2937]",
+      "h2": "text-2xl sm:text-3xl font-semibold tracking-tight text-[#1F2937]",
+      "h3": "text-xl font-semibold text-[#1F2937]",
+      "body": "text-base leading-relaxed text-[#4B5563]",
+      "small": "text-sm text-[#4B5563]",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-[#C54A3B]"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing, Mobile-First single-column for users. Tight control room grid for /admin.",
+    "container": "max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12",
+    "card_padding": "p-6 sm:p-8",
+    "border_radius": {
+      "card": "rounded-2xl",
+      "button": "rounded-xl",
+      "input": "rounded-lg"
+    },
+    "shadows": {
+      "card": "shadow-sm",
+      "card_hover": "shadow-md translate-y-[-2px] transition-all duration-200",
+      "dropdown": "shadow-lg"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#C54A3B] text-white hover:bg-[#A63D31] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+      "secondary": "bg-[#F5F2EA] text-[#1F2937] hover:bg-[#EAE5D9] font-medium transition-colors border border-black/10"
+    },
+    "inputs": {
+      "default": "bg-white border border-black/10 focus:border-[#C54A3B] focus:ring-2 focus:ring-[#C54A3B]/20 text-[#1F2937] placeholder-gray-400"
+    },
+    "shadcn_required": [
+      "accordion",
+      "badge",
+      "button",
+      "card",
+      "dialog",
+      "form",
+      "input",
+      "progress",
+      "table"
+    ],
+    "external_libraries": [
+      "lucide-react",
+      "sonner (for toast notifications)"
+    ]
+  },
+  "pages_and_flows": {
+    "landing_page": {
+      "structure": [
+        "Hero Section: Immersive background image with a dark/warm overlay, large H1 heading ('Jaietako Txandak'), and subtitle.",
+        "Festivities List: Render the 10 festivities using an Accordion or List format.",
+        "Sub-Organizations (Slots): Within each festivity, display the 17 possible sub-slots as Cards. Each Card shows: Day, Time, Capacity Progress Bar, and a CTA."
+      ],
+      "slot_card_ui": {
+        "layout": "Flex column on mobile, row on desktop. Strong visual separation.",
+        "progress_bar": "Use Shadcn Progress. Color maps to capacity (Green if > 50% available, Orange if < 50%, Red if full).",
+        "cta_state": "If places > 0: 'Eman izena' (Register). If full: Disable button, change text to 'Beteta' (Full)."
+      }
+    },
+    "registration_flow": {
+      "type": "Modal/Dialog overlay to prevent context loss. Keep it single-column, friction-free.",
+      "fields": ["Izena (Name)", "Posta elektronikoa (Email)", "Telefonoa (Phone)"],
+      "feedback": "Instant validation. On submit, trigger Sonner Toast. Backend will reject if capacity is concurrently filled. If rejected, show danger toast."
+    },
+    "admin_page": {
+      "path": "/admin",
+      "layout": "Control Room Grid (Dense).",
+      "features": [
+        "Table view of all festivities and slots.",
+        "CRUD forms to add/edit/delete.",
+        "Table of registered users per slot with Export functionality."
+      ]
+    }
+  },
+  "language_dictionary_basque": {
+    "festivities": "Jaiak",
+    "slot": "Txanda",
+    "register": "Eman izena",
+    "full": "Beteta",
+    "available": "Leku libreak",
+    "capacity": "Edukiera",
+    "name": "Izena",
+    "email": "Posta elektronikoa",
+    "phone": "Telefonoa",
+    "submit": "Bidali",
+    "cancel": "Utzi",
+    "success_msg": "Zure izen-ematea ondo burutu da!",
+    "error_full_msg": "Barkatu, leku guztiak beteta daude."
+  },
+  "media": {
+    "hero_image": {
+      "url": "https://images.unsplash.com/photo-1776654983411-fcf58974aee4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxjb21tdW5pdHklMjBmZXN0aXZhbCUyMGdhdGhlcmluZ3xlbnwwfHx8fDE3ODEwODI0MjR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "People gather on grass near a modern building at dusk",
+      "usage": "Use as the background for the top Hero section, with a bg-black/40 overlay to ensure the white text is readable. Helps establish community feel."
+    },
+    "admin_context_image": {
+      "url": "https://images.unsplash.com/photo-1560220604-1985ebfe28b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwzfHxldmVudCUyMHZvbHVudGVlciUyMHJlZ2lzdHJhdGlvbnxlbnwwfHx8fDE3ODEwODI0MjR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Volunteers gathering",
+      "usage": "Can be used as a subtle sidebar or header image in the /admin area to keep the administrative side feeling human."
+    }
+  },
+  "testing_and_accessibility": {
+    "data_testid_rules": "All interactive elements MUST use data-testid. Examples: `data-testid='slot-register-button'`, `data-testid='form-name-input'`.",
+    "contrast": "Text must meet WCAG AA. Ensure the progress bar text is readable over the bar."
+  }
+}

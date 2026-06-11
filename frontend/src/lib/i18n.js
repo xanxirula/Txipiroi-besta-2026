@@ -1,0 +1,116 @@
+// Basque (Euskara) language dictionary
+export const t = {
+  appTitle: "Jaietako Txandak",
+  appTagline: "Eman izena zure txandan — denbora errealean",
+  heroHeading: "GURE IKASTOLAKO JAIAK 2026 / 2027",
+  heroSubtitle:
+    "Aukeratu jaia eta txanda, eta eman izena segundo gutxitan. Leku libreak denbora errealean eguneratzen dira.",
+  scrollCta: "Ikusi txandak",
+  // Slot card
+  slotCapacity: "Edukiera",
+  slotAvailable: "Leku libreak",
+  slotFull: "Beteta",
+  register: "Eman izena",
+  // Dialog
+  registerHeading: "Eman izena",
+  name: "Izena",
+  email: "Posta elektronikoa",
+  phone: "Telefonoa",
+  submit: "Bidali",
+  submitting: "Bidaltzen...",
+  cancel: "Utzi",
+  // Validation
+  required: "Beharrezkoa",
+  invalidEmail: "Posta elektroniko baliogabea",
+  // Toasts
+  successTitle: "Ondo!",
+  successMsg: "Zure izen-ematea ondo burutu da.",
+  errorFullTitle: "Tamalez...",
+  errorFullMsg: "Leku guztiak beteta daude txanda honetan.",
+  errorTitle: "Errorea",
+  errorMsg: "Errore bat gertatu da. Saiatu berriro.",
+  // Confirmation screen
+  confirmHeading: "Eskerrik asko!",
+  confirmSubtitle:
+    "Zure izen-ematea jaso dugu. Berehala jasoko duzu konfirmazioa.",
+  confirmFestivity: "Jaia",
+  confirmSlot: "Txanda",
+  confirmDay: "Eguna",
+  confirmTime: "Ordutegia",
+  close: "Itxi",
+  // Footer
+  footer: "Egindako jaiei buruzko izen-emate sistema",
+  // Admin
+  adminTitle: "Kudeatzailearen panela",
+  adminSubtitle: "Jaiak, txandak eta izen-emateak kudeatu",
+  tabFestivities: "Jaiak",
+  tabSlots: "Txandak",
+  tabRegistrations: "Izen-emateak",
+  addFestivity: "Gehitu jaia",
+  addSlot: "Gehitu txanda",
+  edit: "Aldatu",
+  delete: "Ezabatu",
+  save: "Gorde",
+  description: "Deskribapena",
+  day: "Eguna",
+  time: "Ordutegia",
+  capacity: "Edukiera",
+  registered: "Izena emandakoak",
+  title: "Izenburua",
+  festivity: "Jaia",
+  createdAt: "Eguna",
+  noData: "Daturik ez",
+  confirmDelete: "Ziur zaude?",
+  back: "Itzuli",
+  // Identity gate (step 1)
+  identityHeading: "Hasi aurretik...",
+  identitySubtitle:
+    "Eman zure datuak behin, eta gero hautatu nahi dituzun txanda guztiak.",
+  identityContinue: "Jarraitu",
+  changeIdentity: "Aldatu datuak",
+  loggedAs: "Identifikatuta:",
+  // Slot selection (step 2)
+  select: "Hautatu",
+  selected: "Hautatuta",
+  unselect: "Kendu",
+  // Cart bar
+  cartEmpty: "Aukeratu txandak parte hartzeko",
+  cartCount: "txanda hautatuta",
+  cartSubmit: "Berretsi izen-emateak",
+  cartSubmitting: "Bidaltzen...",
+  // Multi-result dialog
+  resultsHeading: "Emaitzak",
+  resultsSubtitleAll: "Izen-emate guztiak ondo burutu dira!",
+  resultsSubtitlePartial:
+    "Izen-emate batzuk ezin izan dira burutu (txanda bete egin da).",
+  resultsSubtitleNone: "Ezin izan da inolako izen-ematerik burutu.",
+  resultSuccess: "Ondo",
+  resultFull: "Beteta — ezin izan da gorde",
+  resultError: "Errorea",
+  startOver: "Beste txanda batzuk hautatu",
+  goHome: "Itzuli hasierara",
+  // Sharing
+  share: "Partekatu",
+  shareWhatsapp: "WhatsApp bidez",
+  shareCopyLink: "Esteka kopiatu",
+  shareCopied: "Esteka kopiatu da!",
+  shareMessage: "Eman izena {fest}-en txandetan:",
+  // CSV export
+  exportCsv: "CSV esportatu",
+  exportAll: "Esportatu dena",
+  exportSlot: "Esportatu txanda",
+  // Admin login
+  adminLoginHeading: "Sarrera kudeatzaileentzat",
+  adminLoginSubtitle: "Sartu zure datuak panela atzitzeko",
+  password: "Pasahitza",
+  signIn: "Sartu",
+  signingIn: "Sartzen...",
+  signOut: "Atera",
+  invalidCredentials: "Datu okerrak",
+  tooManyAttempts: "Saiakera gehiegi. Itxaron pixka bat eta saiatu berriro.",
+  sessionExpired: "Saioa amaitu da. Sartu berriro.",
+  // Recompute
+  recompute: "Sinkronizatu kontagailuak",
+  recomputeOk: "Kontagailuak sinkronizatuta",
+  recomputeFixed: "txanda zuzendu dira",
+};
